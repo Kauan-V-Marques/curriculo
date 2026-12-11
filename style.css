@@ -270,4 +270,5 @@ h2 {
   .updated { display: none; }
   .content h2 { margin-bottom: 8px; }
   a { color: inherit; }
+  .contact a, .note a, .item p a { color: var(--accent); text-decoration: underline; }
 }
