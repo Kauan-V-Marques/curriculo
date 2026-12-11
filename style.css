@@ -168,6 +168,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .langs .level { color: var(--muted); }
 
+.courses li { padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; line-height: 1.35; }
+.courses li:last-child { border-bottom: 0; }
+.courses b { display: block; font-weight: 600; }
+.courses small { display: block; color: var(--muted); font-size: 12px; }
+
 /* Conteudo principal */
 .content { padding: 36px 40px; }
 
