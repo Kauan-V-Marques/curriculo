@@ -1,0 +1,35 @@
+name: Gerar PDF do curriculo
+
+# Gera os PDFs (PT e EN) com o Chrome sempre que o curriculo muda.
+# O Chrome mantem os links clicaveis no PDF.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'style.css', '.github/workflows/pdf.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar PDFs com o Chrome
+        run: |
+          gerar() {
+            google-chrome --headless --no-sandbox --disable-gpu --no-pdf-header-footer \
+              --virtual-time-budget=8000 --print-to-pdf="$2" "file://$PWD/index.html?lang=$1"
+          }
+          gerar pt Curriculo-Kauan-Victor-Marques.pdf
+          gerar en Resume-Kauan-Victor-Marques.pdf
+          ls -l *.pdf
+
+      - name: Salvar os PDFs no repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Curriculo-Kauan-Victor-Marques.pdf Resume-Kauan-Victor-Marques.pdf
+          git diff --cached --quiet || { git commit -m "PDF do curriculo atualizado"; git push; }
