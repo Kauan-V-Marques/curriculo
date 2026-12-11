@@ -249,7 +249,7 @@ h2 {
 }
 
 /* Impressao / Salvar PDF */
-@page { size: A4; margin: 12mm; }
+@page { size: A4; margin: 10mm; }
 
 @media print {
   :root {
@@ -264,5 +264,10 @@ h2 {
   .content { padding: 20px 24px; }
   .avatar { width: 110px; height: 110px; }
   .item, .timeline li { break-inside: avoid; }
+  .content section + section { margin-top: 18px; }
+  .item + .item { margin-top: 11px; }
+  .sidebar section { margin-top: 18px; }
+  .updated { display: none; }
+  .content h2 { margin-bottom: 8px; }
   a { color: inherit; }
 }
