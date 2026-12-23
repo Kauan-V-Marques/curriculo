@@ -24,6 +24,14 @@ Para gerar localmente:
 google-chrome --headless --no-pdf-header-footer --print-to-pdf=Resume.pdf "file://$PWD/index.html?lang=en"
 ```
 
+## Validação
+
+O workflow [`validate.yml`](.github/workflows/validate.yml) roda o [html-validate](https://html-validate.org/) no `index.html` e verifica os links da página e do README com o [lychee](https://github.com/lycheeverse/lychee) a cada push.
+
+```bash
+npx html-validate index.html
+```
+
 ---
 
 <details>
@@ -35,6 +43,7 @@ Bilingual (PT/EN) resume page hosted on GitHub Pages, built with plain HTML, CSS
 
 - Language toggle (also via `?lang=en`), responsive layout, light/dark theme from system settings
 - Print stylesheet for A4 output
+- CI validates the HTML (html-validate) and checks for broken links (lychee)
 - A GitHub Actions workflow regenerates both PDFs with headless Chrome on every change, so the downloadable PDF always matches the page
 
 </details>

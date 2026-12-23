@@ -1,0 +1,27 @@
+name: Validate HTML
+
+# Checks the resume page for HTML errors and broken links on every change.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate index.html
+        run: npx --yes html-validate@9 index.html
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,429,999 --exclude 'linkedin\.com' --exclude 'fonts\.(googleapis|gstatic)\.com' --exclude '^tel:' --exclude '^mailto:' index.html README.md
+          fail: true
